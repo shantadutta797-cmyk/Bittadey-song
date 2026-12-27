@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fartist\u002F[slug]","\u002Fgenre\u002F[slug]","\u002Fsong\u002F[youtubeId]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

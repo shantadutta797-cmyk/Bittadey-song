@@ -1,5 +1,9 @@
 import { sql } from "drizzle-orm";
-import { db } from "@/db";
+import { db as dbOrNull, isDatabaseConfigured } from "@/db";
+
+// Only dereferenced after ensureDatabaseReady() confirms a database exists;
+// in demo mode (no DATABASE_URL) every DB path is skipped before use.
+const db = dbOrNull!;
 import { genres, songs } from "@/db/schema";
 import { GENRES, SONGS } from "@/lib/catalog";
 
@@ -111,6 +115,7 @@ let bootstrap: Promise<void> | null = null;
 
 /** Makes sure the tables exist and the catalog is loaded (runs once per process). */
 export function ensureDatabaseReady(): Promise<void> {
+  if (!isDatabaseConfigured) return Promise.resolve();
   if (!bootstrap) {
     bootstrap = (async () => {
       await createTables();

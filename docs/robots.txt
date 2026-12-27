@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://shantadutta797-cmyk.github.io/Bittadey-song/sitemap.xml
