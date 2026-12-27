@@ -34,6 +34,22 @@ npm run build
 npm run start                # serves on port 3000
 ```
 
+### Option C — GitHub Pages static mirror (already live)
+
+**https://shantadutta797-cmyk.github.io/Bittadey-song/**
+
+A static export of the site (no database/server needed) served from the
+`/docs` folder of this repo via GitHub Pages. It is a mirror of the same UI:
+songs still play via YouTube embeds and favorites are kept in the browser,
+but play/like counters do not persist (they need the dynamic deployment
+above). To regenerate it after changing the catalog or UI:
+
+```bash
+cd bengali-music-streaming-website
+npm run build:static   # writes ../docs
+# then commit + push the regenerated docs/
+```
+
 ## 🛠️ Local development
 
 Prerequisites: Node 22+ and a PostgreSQL database (local, Docker, or free Neon).

@@ -1,0 +1,5 @@
+:HL["/Bittadey-song/_next/static/css/cc4f638ce0f35b47.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Baloo+Da+2:wght@600;700;800&display=swap","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"_not-found","h":64,"c":"$Q2"}]]
+0:{"b":"_VV2PaMlJVxd0qzw_JmAI","t":{"t":{"s":"","h":20,"c":"$Q1"}}}

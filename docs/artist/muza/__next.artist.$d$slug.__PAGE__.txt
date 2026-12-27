@@ -1,0 +1,31 @@
+2:"$Sreact.fragment"
+3:I[4127,[],""]
+4:I[5651,[],""]
+b:"static/chunks/390-c454d5528ab97dd0.js"
+c:"static/chunks/779-a2b6d0a032e10fa3.js"
+d:"static/chunks/app/artist/%5Bslug%5D/page-3c41e6c815adfa44.js"
+e:I[4009,["390","$b","779","$c","448","$d"],""]
+f:I[3700,["390","$b","779","$c","448","$d"],"PlayAllButton"]
+10:I[3700,["390","$b","779","$c","448","$d"],"SongCard"]
+11:I[198,[],"OutletBoundary"]
+12:"$Sreact.suspense"
+15:"ViewportBoundary"
+16:I[198,[],"$15"]
+17:"MetadataBoundary"
+18:I[198,[],"$17"]
+6:X
+6:C
+7:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"rise-in","children":[["$","nav",null,{"className":"mb-4 flex items-center gap-2 text-xs text-white/40","children":[["$","$Le",null,{"href":"/","className":"transition hover:text-white","children":"হোম"}],["$","span",null,{"children":"/"}],["$","span",null,{"className":"text-white/70","children":"MUZA"}]]}],["$","section",null,{"className":"panel relative overflow-hidden rounded-[28px] p-6 sm:p-10","children":[["$","div",null,{"className":"absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[var(--brand)]/25 blur-3xl"}],["$","div",null,{"className":"relative flex flex-col gap-6 sm:flex-row sm:items-center","children":[["$","span",null,{"className":"font-display grid h-24 w-24 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[var(--brand)] via-[#7c3aed] to-[#0ea5e9] text-4xl font-bold text-white shadow-2xl sm:h-32 sm:w-32","children":"M"}],["$","div",null,{"className":"min-w-0","children":[["$","p",null,{"className":"text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--brand-2)]","children":"শিল্পী"}],["$","h1",null,{"className":"font-display mt-1 text-3xl font-extrabold leading-tight sm:text-4xl","children":"MUZA"}],["$","div",null,{"className":"mt-3 flex flex-wrap gap-2","children":[["$","span","পপ ও ইন্ডি",{"className":"chip rounded-full px-3 py-1 text-xs","children":"পপ ও ইন্ডি"}]]}],["$","p",null,{"className":"mt-4 text-sm text-white/55","children":["১"," টি গান · ","১.১ লাখ"," প্লে"]}],["$","div",null,{"className":"mt-5","children":["$","$Lf",null,{"songs":[{"id":67,"youtubeId":"4PgCdzB6xSs","title":"Prem Re","titleBn":"প্রেম রে","artist":"MUZA","artistSlug":"muza","album":null,"genreSlug":"pop","genreName":"পপ ও ইন্ডি","mood":"romantic","durationSec":196,"releaseYear":2024,"plays":109881,"likes":1901,"isTrending":false,"isFeatured":false,"thumbnail":"https://i.ytimg.com/vi/4PgCdzB6xSs/hq720.jpg"}],"label":"MUZA এর গান বাজাও"}]}]]}]]}]]}],["$","section",null,{"className":"mt-10","children":[["$","div",null,{"className":"mb-5 flex flex-wrap items-end justify-between gap-3 scroll-mt-28","children":[["$","div",null,{"children":[["$","p",null,{"className":"mb-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--brand-2)]","children":"ডিসকোগ্রাফি"}],["$","h2",null,{"className":"font-display text-2xl font-bold leading-tight sm:text-[28px]","children":"MUZA এর গান"}],["$","p",null,{"className":"mt-1 max-w-2xl text-sm text-white/50","children":"থাম্বনেইলে ক্লিক করলেই গান বাজবে, পুরো তালিকা প্লে-চেইনে যোগ হবে।"}]]}],"$undefined"]}],["$","div",null,{"className":"grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4","children":[["$","$L10","4PgCdzB6xSs",{"song":"$a:0:1:d:r:props:children:0:props:children:1:props:children:1:props:children:1:props:children:4:props:children:props:songs:0","list":"$a:0:1:d:r:props:children:0:props:children:1:props:children:1:props:children:1:props:children:4:props:children:props:songs"}]]}]]}]]}],null,["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}],"p":"$@14","v":null,"s":"$7"}}]]
+8:[["children",{"s":{"n":"slug","t":"d","k":"muza","s":[]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@9","v":"$6","s":"$7"},"c":"$Qa"}]]
+1:[["children",{"s":"artist","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":20,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"MUZA এর সব বাংলা গান · Bittadey Song"}],["$","meta","1",{"name":"description","content":"MUZA এর 1 টি গান শুনুন — পপ ও ইন্ডি।"}],["$","meta","2",{"name":"keywords","content":"বাংলা গান,bangla music,bangla song,trending bangla song,রবীন্দ্রসংগীত,নজরুলগীতি,বাংলা ব্যান্ড,bangla hip hop"}],["$","meta","3",{"property":"og:title","content":"Bittadey Song — বাংলা মিউজিক"}],["$","meta","4",{"property":"og:description","content":"সব ধরনের বাংলা গান এক জায়গায়, ক্লিক করলেই বাজবে।"}],["$","meta","5",{"property":"og:locale","content":"bn_BD"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary"}],["$","meta","8",{"name":"twitter:title","content":"Bittadey Song — বাংলা মিউজিক"}],["$","meta","9",{"name":"twitter:description","content":"সব ধরনের বাংলা গান এক জায়গায়, ক্লিক করলেই বাজবে।"}]]}]}],null]}],null]}],"p":"$@19","v":null,"s":"$7"}},"a":"$@1a","u":"$@1b","b":"_VV2PaMlJVxd0qzw_JmAI"}
+13:null
+1b:true
+7:300
+7:C
+1a:0
+9:"$undefined"
+5:"$undefined"
+19:"$undefined"
+14:"$undefined"

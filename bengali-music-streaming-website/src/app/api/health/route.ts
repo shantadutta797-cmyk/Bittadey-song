@@ -1,5 +1,9 @@
 import { sql } from "drizzle-orm";
-import { db } from "@/db";
+import { db as dbOrNull, isDatabaseConfigured } from "@/db";
+import { SONGS } from "@/lib/catalog";
+
+// Only dereferenced after the isDatabaseConfigured guard below.
+const db = dbOrNull!;
 import { songs } from "@/db/schema";
 import { ensureDatabaseReady } from "@/lib/seed";
 

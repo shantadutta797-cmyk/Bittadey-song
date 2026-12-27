@@ -1,5 +1,10 @@
 import { desc, eq, ilike, or, sql } from "drizzle-orm";
-import { db } from "@/db";
+import { db as dbOrNull, isDatabaseConfigured } from "@/db";
+import { GENRES, SONGS } from "@/lib/catalog";
+
+// Only dereferenced on paths guarded by isDatabaseConfigured; the demo-mode
+// branches below return from memory before any DB access.
+const db = dbOrNull!;
 import { genres, songs } from "@/db/schema";
 import { ensureDatabaseReady, slugify } from "@/lib/seed";
 
@@ -45,6 +50,50 @@ export function thumbUrl(youtubeId: string) {
   return `https://i.ytimg.com/vi/${youtubeId}/hq720.jpg`;
 }
 
+/**
+ * Demo mode (no DATABASE_URL): serve the catalog from memory so the site
+ * works with zero infrastructure — local previews and static builds.
+ * Counters are per-process and reset on restart; set DATABASE_URL for
+ * persistent plays/likes. Seed values mirror src/lib/seed.ts exactly.
+ */
+function demoHash(value: string): number {
+  let h = 0;
+  for (let i = 0; i < value.length; i += 1) {
+    h = (h * 31 + value.charCodeAt(i)) % 1_000_003;
+  }
+  return h;
+}
+
+let demoCache: Song[] | null = null;
+
+function demoSongs(): Song[] {
+  if (demoCache) return demoCache;
+  const genreNameBySlug = new Map(GENRES.map((genre) => [genre.slug, genre.name]));
+  demoCache = SONGS.map((song, index) => {
+    const base = demoHash(song.youtubeId);
+    return {
+      id: index + 1,
+      youtubeId: song.youtubeId,
+      title: song.title,
+      titleBn: song.titleBn ?? null,
+      artist: song.artist,
+      artistSlug: slugify(song.artist),
+      album: song.album ?? null,
+      genreSlug: song.genreSlug,
+      genreName: genreNameBySlug.get(song.genreSlug) ?? song.genreSlug,
+      mood: song.mood,
+      durationSec: song.durationSec,
+      releaseYear: song.year ?? null,
+      plays: 14_000 + (base % 96_000) + (song.trending ? 62_000 : 0),
+      likes: 420 + (base % 3_400) + (song.trending ? 1_800 : 0),
+      isTrending: Boolean(song.trending),
+      isFeatured: Boolean(song.featured),
+      thumbnail: thumbUrl(song.youtubeId),
+    };
+  });
+  return demoCache;
+}
+
 type GenreLookup = Map<string, { name: string; from: string; to: string }>;
 
 function toSong(
@@ -86,6 +135,9 @@ async function genreLookup(): Promise<GenreLookup> {
 }
 
 export async function getAllSongs(): Promise<Song[]> {
+  if (!isDatabaseConfigured) {
+    return [...demoSongs()].sort((a, b) => b.plays - a.plays).slice(0, 500);
+  }
   await ensureDatabaseReady();
   const [lookup, rows] = await Promise.all([
     genreLookup(),
@@ -95,6 +147,18 @@ export async function getAllSongs(): Promise<Song[]> {
 }
 
 export async function getGenres(): Promise<Genre[]> {
+  if (!isDatabaseConfigured) {
+    const all = demoSongs();
+    return GENRES.map((genre) => ({
+      slug: genre.slug,
+      name: genre.name,
+      nameEn: genre.nameEn,
+      tagline: genre.tagline,
+      accentFrom: genre.accentFrom,
+      accentTo: genre.accentTo,
+      songCount: all.filter((song) => song.genreSlug === genre.slug).length,
+    }));
+  }
   await ensureDatabaseReady();
   const rows = await db
     .select({
@@ -114,6 +178,11 @@ export async function getGenres(): Promise<Genre[]> {
 }
 
 export async function getTrending(limit = 12): Promise<Song[]> {
+  if (!isDatabaseConfigured) {
+    return [...demoSongs()]
+      .sort((a, b) => Number(b.isTrending) - Number(a.isTrending) || b.plays - a.plays)
+      .slice(0, limit);
+  }
   await ensureDatabaseReady();
   const lookup = await genreLookup();
   const rows = await db
@@ -125,6 +194,11 @@ export async function getTrending(limit = 12): Promise<Song[]> {
 }
 
 export async function getSongsByGenre(genreSlug: string): Promise<Song[]> {
+  if (!isDatabaseConfigured) {
+    return demoSongs()
+      .filter((song) => song.genreSlug === genreSlug)
+      .sort((a, b) => b.plays - a.plays);
+  }
   await ensureDatabaseReady();
   const lookup = await genreLookup();
   const rows = await db
@@ -136,6 +210,19 @@ export async function getSongsByGenre(genreSlug: string): Promise<Song[]> {
 }
 
 export async function getGenre(genreSlug: string): Promise<Genre | null> {
+  if (!isDatabaseConfigured) {
+    const genre = GENRES.find((item) => item.slug === genreSlug);
+    if (!genre) return null;
+    return {
+      slug: genre.slug,
+      name: genre.name,
+      nameEn: genre.nameEn,
+      tagline: genre.tagline,
+      accentFrom: genre.accentFrom,
+      accentTo: genre.accentTo,
+      songCount: demoSongs().filter((song) => song.genreSlug === genre.slug).length,
+    };
+  }
   await ensureDatabaseReady();
   const rows = await db
     .select({
@@ -156,6 +243,9 @@ export async function getGenre(genreSlug: string): Promise<Genre | null> {
 }
 
 export async function getSongByYoutubeId(youtubeId: string): Promise<Song | null> {
+  if (!isDatabaseConfigured) {
+    return demoSongs().find((song) => song.youtubeId === youtubeId) ?? null;
+  }
   await ensureDatabaseReady();
   const lookup = await genreLookup();
   const rows = await db
@@ -218,6 +308,18 @@ export async function getArtists(limit = 18): Promise<Artist[]> {
 }
 
 export async function searchSongs(query: string, limit = 40): Promise<Song[]> {
+  if (!isDatabaseConfigured) {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return [];
+    return demoSongs()
+      .filter((song) =>
+        `${song.title} ${song.titleBn ?? ""} ${song.artist} ${song.album ?? ""}`
+          .toLowerCase()
+          .includes(needle),
+      )
+      .sort((a, b) => b.plays - a.plays)
+      .slice(0, limit);
+  }
   await ensureDatabaseReady();
   const term = `%${query.trim()}%`;
   if (!query.trim()) return [];
@@ -251,6 +353,12 @@ export async function getStats() {
 }
 
 export async function incrementPlays(youtubeId: string): Promise<number | null> {
+  if (!isDatabaseConfigured) {
+    const song = demoSongs().find((item) => item.youtubeId === youtubeId);
+    if (!song) return null;
+    song.plays += 1;
+    return song.plays;
+  }
   await ensureDatabaseReady();
   const rows = await db
     .update(songs)
@@ -261,6 +369,12 @@ export async function incrementPlays(youtubeId: string): Promise<number | null> 
 }
 
 export async function incrementLikes(youtubeId: string): Promise<number | null> {
+  if (!isDatabaseConfigured) {
+    const song = demoSongs().find((item) => item.youtubeId === youtubeId);
+    if (!song) return null;
+    song.likes += 1;
+    return song.likes;
+  }
   await ensureDatabaseReady();
   const rows = await db
     .update(songs)
@@ -271,6 +385,12 @@ export async function incrementLikes(youtubeId: string): Promise<number | null> 
 }
 
 export async function decrementLikes(youtubeId: string): Promise<number | null> {
+  if (!isDatabaseConfigured) {
+    const song = demoSongs().find((item) => item.youtubeId === youtubeId);
+    if (!song) return null;
+    song.likes = Math.max(0, song.likes - 1);
+    return song.likes;
+  }
   await ensureDatabaseReady();
   const rows = await db
     .update(songs)
